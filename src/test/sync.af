@@ -1,0 +1,80 @@
+.needs <std>
+.needs <server>
+.needs <Async.gs>
+import Endpoint from "HTTP/Endpoint";
+import Server from "HTTP/Server";
+import HTTPMessage, HTTPResponse from "HTTP";
+import JSON from "JSON";
+import JsonSerializable from "JSON/Property";
+import json_field from "JSON/Property/Fields";
+import uni_string from "uni_string";
+import {accept} from "Utils/result" under res;
+import Get, Post, Put, Delete, Patch, Options, Head from "../Sync";
+
+class Message signs JsonSerializable {
+    @json_field adr text = "";
+    fn init(const JSON obj) -> Self! {
+        const let __loaded = (my.loadFromJSON(obj))!;
+        return my;
+    };
+};
+class TestServer signs Server {
+    fn handleGet(HTTPMessage msg, uni_string path, Message entity) -> HTTPResponse! : Get::<Message>("/entity") {
+        return res.accept::<HTTPResponse>(new HTTPResponse(entity.text, "200", "OK"));
+    };
+    fn handlePost(HTTPMessage msg, uni_string path, Message entity) -> HTTPResponse! : Post::<Message>("/entity") {
+        return res.accept::<HTTPResponse>(new HTTPResponse(entity.text, "200", "OK"));
+    };
+    fn handlePut(HTTPMessage msg, uni_string path, Message entity) -> HTTPResponse! : Put::<Message>("/entity") {
+        return res.accept::<HTTPResponse>(new HTTPResponse(entity.text, "200", "OK"));
+    };
+    fn handleDelete(HTTPMessage msg, uni_string path, Message entity) -> HTTPResponse! : Delete::<Message>("/entity") {
+        return res.accept::<HTTPResponse>(new HTTPResponse(entity.text, "200", "OK"));
+    };
+    fn handlePatch(HTTPMessage msg, uni_string path, Message entity) -> HTTPResponse! : Patch::<Message>("/entity") {
+        return res.accept::<HTTPResponse>(new HTTPResponse(entity.text, "200", "OK"));
+    };
+    fn handleOptions(HTTPMessage msg, uni_string path, Message entity) -> HTTPResponse! : Options::<Message>("/entity") {
+        return res.accept::<HTTPResponse>(new HTTPResponse(entity.text, "200", "OK"));
+    };
+    fn handleHead(HTTPMessage msg, uni_string path, Message entity) -> HTTPResponse! : Head::<Message>("/entity") {
+        return res.accept::<HTTPResponse>(new HTTPResponse(entity.text, "200", "OK"));
+    };
+    fn init() { return my; };
+};
+
+export fn check() -> int {
+    const TestServer server = new TestServer();
+    const adr outGet = server.dispatch("GET /entity HTTP/1.1\r\nContent-Length: 16\r\n\r\n{\"text\":\"hello\"}");
+    const uni_string textGet = new uni_string(outGet);
+    assert(textGet.contains(`200 OK`), "sync Get status");
+    assert(textGet.contains(`hello`), "sync Get entity");
+    const adr outPost = server.dispatch("POST /entity HTTP/1.1\r\nContent-Length: 16\r\n\r\n{\"text\":\"hello\"}");
+    const uni_string textPost = new uni_string(outPost);
+    assert(textPost.contains(`200 OK`), "sync Post status");
+    assert(textPost.contains(`hello`), "sync Post entity");
+    const adr outPut = server.dispatch("PUT /entity HTTP/1.1\r\nContent-Length: 16\r\n\r\n{\"text\":\"hello\"}");
+    const uni_string textPut = new uni_string(outPut);
+    assert(textPut.contains(`200 OK`), "sync Put status");
+    assert(textPut.contains(`hello`), "sync Put entity");
+    const adr outDelete = server.dispatch("DELETE /entity HTTP/1.1\r\nContent-Length: 16\r\n\r\n{\"text\":\"hello\"}");
+    const uni_string textDelete = new uni_string(outDelete);
+    assert(textDelete.contains(`200 OK`), "sync Delete status");
+    assert(textDelete.contains(`hello`), "sync Delete entity");
+    const adr outPatch = server.dispatch("PATCH /entity HTTP/1.1\r\nContent-Length: 16\r\n\r\n{\"text\":\"hello\"}");
+    const uni_string textPatch = new uni_string(outPatch);
+    assert(textPatch.contains(`200 OK`), "sync Patch status");
+    assert(textPatch.contains(`hello`), "sync Patch entity");
+    const adr outOptions = server.dispatch("OPTIONS /entity HTTP/1.1\r\nContent-Length: 16\r\n\r\n{\"text\":\"hello\"}");
+    const uni_string textOptions = new uni_string(outOptions);
+    assert(textOptions.contains(`200 OK`), "sync Options status");
+    assert(textOptions.contains(`hello`), "sync Options entity");
+    const adr outHead = server.dispatch("HEAD /entity HTTP/1.1\r\nContent-Length: 16\r\n\r\n{\"text\":\"hello\"}");
+    const uni_string textHead = new uni_string(outHead);
+    assert(textHead.contains(`200 OK`), "sync Head status");
+    assert(textHead.contains(`hello`), "sync Head entity");
+    const adr invalid = server.dispatch("POST /entity HTTP/1.1\r\n\r\nnot-json");
+    const uni_string invalidText = new uni_string(invalid);
+    assert(invalidText.contains(`500 Internal Server Error`), "sync invalid JSON");
+    return 0;
+};

@@ -1,0 +1,13 @@
+.needs <std>
+.needs <server>
+.needs <Async.gs>
+import Endpoint from "HTTP/Endpoint";
+import {check} from "./sync" under sync_test;
+import {check} from "./async" under async_test;
+import {print} from "io" under io;
+async fn main() -> int {
+    const int __sync = sync_test.check();
+    const int __async = await async_test.check();
+    io.print("All endpoint tests passed\n");
+    return 0;
+};

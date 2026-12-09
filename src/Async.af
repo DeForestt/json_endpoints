@@ -1,0 +1,211 @@
+.needs <std>
+.needs <server>
+.needs <Async.gs>
+
+import AsyncEndpoint from "HTTP/Endpoint";
+import Server from "HTTP/Server";
+import HTTPMethod, HTTPMessage, HTTPResponse from "HTTP";
+import vector from "Collections/Vector";
+import uni_string from "uni_string";
+import result from "Utils/result";
+import {reject} from "Utils/result" under res;
+import {parse} from "JSON" under json;
+import JsonSerializable from "JSON/Property";
+
+// T must provide init(JSON) -> Self! and sign JsonSerializable.
+
+types(T)
+shared class Get signs AsyncEndpoint {
+    async fn _internalCall(const Server server, const HTTPMessage msg, const uni_string path) -> result::<HTTPResponse> {
+        match json.parse(msg.body) {
+            Ok(jsonBody) => {
+                match new T(jsonBody) {
+                    Ok(entity) => {
+                        const task<result::<HTTPResponse>><Server, HTTPMessage, uni_string, T> handler = my.imp;
+                        return await handler(server, msg, path, entity);
+                    },
+                    Err(&&error) => return res.reject::<HTTPResponse>($error)
+                };
+            },
+            Err(&&error) => return res.reject::<HTTPResponse>($error)
+        };
+    };
+
+    fn init(const any<Server, HTTPMessage, uni_string, T> imp, const Server context, const uni_string &&path, * const vector::<uni_string> &&metadata) -> Self {
+        if metadata != NULL { my.metadata = $metadata; };
+        my.method = HTTPMethod.GET;
+        my.dispatch = Self._internalCall;
+        context.addAsyncEndpoint(my);
+        return my;
+    };
+
+    fn endScope() -> void { return; };
+};
+
+types(T)
+shared class Post signs AsyncEndpoint {
+    async fn _internalCall(const Server server, const HTTPMessage msg, const uni_string path) -> result::<HTTPResponse> {
+        match json.parse(msg.body) {
+            Ok(jsonBody) => {
+                match new T(jsonBody) {
+                    Ok(entity) => {
+                        const task<result::<HTTPResponse>><Server, HTTPMessage, uni_string, T> handler = my.imp;
+                        return await handler(server, msg, path, entity);
+                    },
+                    Err(&&error) => return res.reject::<HTTPResponse>($error)
+                };
+            },
+            Err(&&error) => return res.reject::<HTTPResponse>($error)
+        };
+    };
+
+    fn init(const any<Server, HTTPMessage, uni_string, T> imp, const Server context, const uni_string &&path, * const vector::<uni_string> &&metadata) -> Self {
+        if metadata != NULL { my.metadata = $metadata; };
+        my.method = HTTPMethod.POST;
+        my.dispatch = Self._internalCall;
+        context.addAsyncEndpoint(my);
+        return my;
+    };
+
+    fn endScope() -> void { return; };
+};
+
+types(T)
+shared class Put signs AsyncEndpoint {
+    async fn _internalCall(const Server server, const HTTPMessage msg, const uni_string path) -> result::<HTTPResponse> {
+        match json.parse(msg.body) {
+            Ok(jsonBody) => {
+                match new T(jsonBody) {
+                    Ok(entity) => {
+                        const task<result::<HTTPResponse>><Server, HTTPMessage, uni_string, T> handler = my.imp;
+                        return await handler(server, msg, path, entity);
+                    },
+                    Err(&&error) => return res.reject::<HTTPResponse>($error)
+                };
+            },
+            Err(&&error) => return res.reject::<HTTPResponse>($error)
+        };
+    };
+
+    fn init(const any<Server, HTTPMessage, uni_string, T> imp, const Server context, const uni_string &&path, * const vector::<uni_string> &&metadata) -> Self {
+        if metadata != NULL { my.metadata = $metadata; };
+        my.method = HTTPMethod.PUT;
+        my.dispatch = Self._internalCall;
+        context.addAsyncEndpoint(my);
+        return my;
+    };
+
+    fn endScope() -> void { return; };
+};
+
+types(T)
+shared class Delete signs AsyncEndpoint {
+    async fn _internalCall(const Server server, const HTTPMessage msg, const uni_string path) -> result::<HTTPResponse> {
+        match json.parse(msg.body) {
+            Ok(jsonBody) => {
+                match new T(jsonBody) {
+                    Ok(entity) => {
+                        const task<result::<HTTPResponse>><Server, HTTPMessage, uni_string, T> handler = my.imp;
+                        return await handler(server, msg, path, entity);
+                    },
+                    Err(&&error) => return res.reject::<HTTPResponse>($error)
+                };
+            },
+            Err(&&error) => return res.reject::<HTTPResponse>($error)
+        };
+    };
+
+    fn init(const any<Server, HTTPMessage, uni_string, T> imp, const Server context, const uni_string &&path, * const vector::<uni_string> &&metadata) -> Self {
+        if metadata != NULL { my.metadata = $metadata; };
+        my.method = HTTPMethod.DELETE;
+        my.dispatch = Self._internalCall;
+        context.addAsyncEndpoint(my);
+        return my;
+    };
+
+    fn endScope() -> void { return; };
+};
+
+types(T)
+shared class Patch signs AsyncEndpoint {
+    async fn _internalCall(const Server server, const HTTPMessage msg, const uni_string path) -> result::<HTTPResponse> {
+        match json.parse(msg.body) {
+            Ok(jsonBody) => {
+                match new T(jsonBody) {
+                    Ok(entity) => {
+                        const task<result::<HTTPResponse>><Server, HTTPMessage, uni_string, T> handler = my.imp;
+                        return await handler(server, msg, path, entity);
+                    },
+                    Err(&&error) => return res.reject::<HTTPResponse>($error)
+                };
+            },
+            Err(&&error) => return res.reject::<HTTPResponse>($error)
+        };
+    };
+
+    fn init(const any<Server, HTTPMessage, uni_string, T> imp, const Server context, const uni_string &&path, * const vector::<uni_string> &&metadata) -> Self {
+        if metadata != NULL { my.metadata = $metadata; };
+        my.method = HTTPMethod.PATCH;
+        my.dispatch = Self._internalCall;
+        context.addAsyncEndpoint(my);
+        return my;
+    };
+
+    fn endScope() -> void { return; };
+};
+
+types(T)
+shared class Options signs AsyncEndpoint {
+    async fn _internalCall(const Server server, const HTTPMessage msg, const uni_string path) -> result::<HTTPResponse> {
+        match json.parse(msg.body) {
+            Ok(jsonBody) => {
+                match new T(jsonBody) {
+                    Ok(entity) => {
+                        const task<result::<HTTPResponse>><Server, HTTPMessage, uni_string, T> handler = my.imp;
+                        return await handler(server, msg, path, entity);
+                    },
+                    Err(&&error) => return res.reject::<HTTPResponse>($error)
+                };
+            },
+            Err(&&error) => return res.reject::<HTTPResponse>($error)
+        };
+    };
+
+    fn init(const any<Server, HTTPMessage, uni_string, T> imp, const Server context, const uni_string &&path, * const vector::<uni_string> &&metadata) -> Self {
+        if metadata != NULL { my.metadata = $metadata; };
+        my.method = HTTPMethod.OPTIONS;
+        my.dispatch = Self._internalCall;
+        context.addAsyncEndpoint(my);
+        return my;
+    };
+
+    fn endScope() -> void { return; };
+};
+
+types(T)
+shared class Head signs AsyncEndpoint {
+    async fn _internalCall(const Server server, const HTTPMessage msg, const uni_string path) -> result::<HTTPResponse> {
+        match json.parse(msg.body) {
+            Ok(jsonBody) => {
+                match new T(jsonBody) {
+                    Ok(entity) => {
+                        const task<result::<HTTPResponse>><Server, HTTPMessage, uni_string, T> handler = my.imp;
+                        return await handler(server, msg, path, entity);
+                    },
+                    Err(&&error) => return res.reject::<HTTPResponse>($error)
+                };
+            },
+            Err(&&error) => return res.reject::<HTTPResponse>($error)
+        };
+    };
+
+    fn init(const any<Server, HTTPMessage, uni_string, T> imp, const Server context, const uni_string &&path, * const vector::<uni_string> &&metadata) -> Self {
+        if metadata != NULL { my.metadata = $metadata; };
+        my.method = HTTPMethod.HEAD;
+        my.dispatch = Self._internalCall;
+        context.addAsyncEndpoint(my);
+        return my;
+    };
+
+    fn endScope() -> void { return; };
+};
