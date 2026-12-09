@@ -7,8 +7,8 @@ JSON request-body decorators for AFlat HTTP servers. Import `Get`, `Post`,
 The entity type must sign `JsonSerializable` and provide an `init(JSON) ->
 Self!` constructor that loads its fields with `loadFromJSON`. The decorated
 handler receives the constructed entity after the request and route path.
-Parsing and construction errors are returned through the server's normal
-error handling (currently an HTTP 500 response).
+Parsing and construction errors are returned as HTTP 400 Bad Request responses.
+Construction errors include the prefix `Could not construct entity:`.
 
 ```aflat
 import Post from "Async";

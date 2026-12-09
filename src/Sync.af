@@ -4,7 +4,7 @@
 
 import Endpoint from "HTTP/Endpoint";
 import Server from "HTTP/Server";
-import HTTPMethod, HTTPMessage, HTTPResponse from "HTTP";
+import HTTPMethod, HTTPMessage, HTTPResponse, BadRequestError from "HTTP";
 import vector from "Collections/Vector";
 import uni_string from "uni_string";
 import result from "Utils/result";
@@ -24,10 +24,16 @@ shared class Get signs Endpoint {
                         const result::<HTTPResponse><Server, HTTPMessage, uni_string, T> handler = my.imp;
                         return handler(server, msg, path, entity);
                     },
-                    Err(&&error) => return res.reject::<HTTPResponse>($error)
+                    Err(&&error) => {
+                      const let e = new BadRequestError(`Could not construct entity: {error.render()}`);
+                      return res.reject::<HTTPResponse>($e);
+                    }
                 };
             },
-            Err(&&error) => return res.reject::<HTTPResponse>($error)
+            Err(&&error) => {
+              const let e = new BadRequestError(`{error.render()}`);
+              return res.reject::<HTTPResponse>($e)
+            }
         };
     };
 
@@ -52,10 +58,16 @@ shared class Post signs Endpoint {
                         const result::<HTTPResponse><Server, HTTPMessage, uni_string, T> handler = my.imp;
                         return handler(server, msg, path, entity);
                     },
-                    Err(&&error) => return res.reject::<HTTPResponse>($error)
+                    Err(&&error) => {
+                        const let e = new BadRequestError(`Could not construct entity: {error.render()}`);
+                        return res.reject::<HTTPResponse>($e);
+                    }
                 };
             },
-            Err(&&error) => return res.reject::<HTTPResponse>($error)
+            Err(&&error) => {
+                const let e = new BadRequestError(`{error.render()}`);
+                return res.reject::<HTTPResponse>($e);
+            }
         };
     };
 
@@ -80,10 +92,16 @@ shared class Put signs Endpoint {
                         const result::<HTTPResponse><Server, HTTPMessage, uni_string, T> handler = my.imp;
                         return handler(server, msg, path, entity);
                     },
-                    Err(&&error) => return res.reject::<HTTPResponse>($error)
+                    Err(&&error) => {
+                        const let e = new BadRequestError(`Could not construct entity: {error.render()}`);
+                        return res.reject::<HTTPResponse>($e);
+                    }
                 };
             },
-            Err(&&error) => return res.reject::<HTTPResponse>($error)
+            Err(&&error) => {
+                const let e = new BadRequestError(`{error.render()}`);
+                return res.reject::<HTTPResponse>($e);
+            }
         };
     };
 
@@ -108,10 +126,16 @@ shared class Delete signs Endpoint {
                         const result::<HTTPResponse><Server, HTTPMessage, uni_string, T> handler = my.imp;
                         return handler(server, msg, path, entity);
                     },
-                    Err(&&error) => return res.reject::<HTTPResponse>($error)
+                    Err(&&error) => {
+                        const let e = new BadRequestError(`Could not construct entity: {error.render()}`);
+                        return res.reject::<HTTPResponse>($e);
+                    }
                 };
             },
-            Err(&&error) => return res.reject::<HTTPResponse>($error)
+            Err(&&error) => {
+                const let e = new BadRequestError(`{error.render()}`);
+                return res.reject::<HTTPResponse>($e);
+            }
         };
     };
 
@@ -136,10 +160,16 @@ shared class Patch signs Endpoint {
                         const result::<HTTPResponse><Server, HTTPMessage, uni_string, T> handler = my.imp;
                         return handler(server, msg, path, entity);
                     },
-                    Err(&&error) => return res.reject::<HTTPResponse>($error)
+                    Err(&&error) => {
+                        const let e = new BadRequestError(`Could not construct entity: {error.render()}`);
+                        return res.reject::<HTTPResponse>($e);
+                    }
                 };
             },
-            Err(&&error) => return res.reject::<HTTPResponse>($error)
+            Err(&&error) => {
+                const let e = new BadRequestError(`{error.render()}`);
+                return res.reject::<HTTPResponse>($e);
+            }
         };
     };
 
@@ -164,10 +194,16 @@ shared class Options signs Endpoint {
                         const result::<HTTPResponse><Server, HTTPMessage, uni_string, T> handler = my.imp;
                         return handler(server, msg, path, entity);
                     },
-                    Err(&&error) => return res.reject::<HTTPResponse>($error)
+                    Err(&&error) => {
+                        const let e = new BadRequestError(`Could not construct entity: {error.render()}`);
+                        return res.reject::<HTTPResponse>($e);
+                    }
                 };
             },
-            Err(&&error) => return res.reject::<HTTPResponse>($error)
+            Err(&&error) => {
+                const let e = new BadRequestError(`{error.render()}`);
+                return res.reject::<HTTPResponse>($e);
+            }
         };
     };
 
@@ -192,10 +228,16 @@ shared class Head signs Endpoint {
                         const result::<HTTPResponse><Server, HTTPMessage, uni_string, T> handler = my.imp;
                         return handler(server, msg, path, entity);
                     },
-                    Err(&&error) => return res.reject::<HTTPResponse>($error)
+                    Err(&&error) => {
+                        const let e = new BadRequestError(`Could not construct entity: {error.render()}`);
+                        return res.reject::<HTTPResponse>($e);
+                    }
                 };
             },
-            Err(&&error) => return res.reject::<HTTPResponse>($error)
+            Err(&&error) => {
+                const let e = new BadRequestError(`{error.render()}`);
+                return res.reject::<HTTPResponse>($e);
+            }
         };
     };
 
