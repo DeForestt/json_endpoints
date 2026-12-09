@@ -26,9 +26,6 @@ These decorators require an AFlat standard library whose `Endpoint` and
 `AsyncEndpoint` expose the `dispatch` hook used by `HTTP/Server`.
 Run `aflat test` to exercise the sync and async decorators.
 
-With the current local AFlat toolchain, sync decorator instantiation fails
-while resolving the standard-library `Endpoint._call` initializer, so the
-full test suite does not yet compile. The async decorators can be tested
-independently. Class-level `when (T signs JsonSerializable)` also causes the
+Class-level `when (T signs JsonSerializable)` causes the
 current compiler to omit these generic decorator types, so this requirement
 is currently documented rather than enforced by a guard.
